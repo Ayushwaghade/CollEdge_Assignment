@@ -9,12 +9,8 @@ connectDB();
 
 const app = express();
 
-// Configure CORS to allow local and deployed frontend clients
-const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
-app.use(cors({
-  origin: [clientUrl, 'http://localhost:5173'],
-  credentials: true
-}));
+// Enable CORS for all origins
+app.use(cors());
 
 // Body parser
 app.use(express.json());
